@@ -1,0 +1,775 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<!-- ── SEO Meta ── -->
+<title>Average Return vs Actual Return: Why +50% Then −50% Leaves You Down 25% | Netara</title>
+<meta name="description" content="Two portfolios can both average 12% a year and end ₹15 lakh apart on the same ₹10 lakh. Here is the arithmetic of volatility drag, the gap between average return and what you actually compound.">
+<meta name="keywords" content="average return vs CAGR, volatility drag, arithmetic vs geometric return, why average return is misleading, CAGR explained India, recovery after a loss">
+<meta name="author" content="Netara Research">
+<link rel="canonical" href="https://netara.in/learn/average-return-vs-actual-return">
+
+<!-- Open Graph -->
+<meta property="og:title" content="Average Return vs Actual Return: Why +50% Then −50% Leaves You Down 25%">
+<meta property="og:description" content="Two portfolios can both average 12% a year and end ₹15 lakh apart on the same ₹10 lakh. The arithmetic of volatility drag, in rupees.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://netara.in/learn/average-return-vs-actual-return">
+<meta property="og:site_name" content="Netara">
+
+<!-- Article structured data -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Average Return vs Actual Return: Why +50% Then −50% Leaves You Down 25%",
+  "description": "Two portfolios can both average 12% a year and end ₹15 lakh apart on the same ₹10 lakh. The arithmetic of volatility drag, the gap between average return and what you actually compound.",
+  "author": { "@type": "Organization", "name": "Netara Research" },
+  "publisher": { "@type": "Organization", "name": "Netara", "url": "https://netara.in" },
+  "datePublished": "2026-12-10",
+  "dateModified": "2026-12-10",
+  "mainEntityOfPage": { "@type": "WebPage", "@id": "https://netara.in/learn/average-return-vs-actual-return" }
+}
+</script>
+
+<!-- FAQ structured data -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What is the difference between average return and CAGR?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The average (arithmetic mean) return adds up each year's percentage and divides by the number of years. CAGR, the compound annual growth rate, is the single steady rate that turns your starting amount into your ending amount. CAGR is what you actually earned. Whenever returns vary from year to year, CAGR is lower than the average, and the gap grows with volatility."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why does +50% followed by −50% leave you with less money?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The 50% fall is taken from a bigger number. ₹100 rises 50% to ₹150; a 50% fall then removes ₹75, half of ₹150, leaving ₹75. The order does not matter: ₹100 × 0.5 × 1.5 is also ₹75. The average of +50% and −50% is 0%, but the money is down 25%."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How much does a portfolio need to gain to recover from a loss?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "More than it lost. After a fall of d, the gain needed to get back is 1 ÷ (1 − d) − 1. A 20% fall needs 25%, a 30% fall needs 42.9%, and a 50% fall needs 100%."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is there a quick way to estimate volatility drag?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A standard approximation is: growth rate ≈ average return − (volatility² ÷ 2), with volatility measured as the standard deviation of yearly returns. A 12% average with 20% volatility gives about 12% − 2% = 10%; the exact figure in our example is 10.2%."
+      }
+    }
+  ]
+}
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Source+Serif+4:ital,opsz,wght@0,8..60,300;0,8..60,400;0,8..60,600;1,8..60,300;1,8..60,400&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+<style>
+  :root {
+    --ink:       #0E0D0A;
+    --ink-mid:   #2C2A24;
+    --ink-muted: #5A5650;
+    --ink-faint: #96948E;
+    --cream:     #F8F4EC;
+    --cream-d:   #EDE8DB;
+    --parchment: #E0D8C6;
+    --gold:      #A8771E;
+    --gold-l:    #C99535;
+    --gold-pale: #F2E4BE;
+    --white:     #FEFEFC;
+    --green:     #2A6B45;
+    --green-pale:#E8F3ED;
+    --red:       #8B3A2A;
+    --red-pale:  #F5EDEA;
+    --border:    rgba(14,13,10,0.1);
+    --font-d:    'Cormorant Garamond', Georgia, serif;
+    --font-b:    'Source Serif 4', Georgia, serif;
+    --font-m:    'DM Mono', monospace;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--cream);
+    color: var(--ink);
+    font-family: var(--font-b);
+    font-weight: 300;
+    line-height: 1.75;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ── READING PROGRESS ── */
+  .progress {
+    position: fixed; top: 0; left: 0; right: 0;
+    height: 2px; background: var(--gold);
+    transform-origin: left; transform: scaleX(0);
+    z-index: 100; transition: transform 0.1s linear;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: sticky; top: 0; z-index: 50;
+    background: rgba(248,244,236,0.92);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 clamp(20px, 5vw, 80px);
+    height: 56px;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .nav-logo {
+    font-family: var(--font-d); font-size: 18px; font-weight: 600;
+    color: var(--ink); text-decoration: none; letter-spacing: -0.01em;
+  }
+  .nav-logo span { color: var(--gold); }
+  .nav-cta {
+    font-family: var(--font-m); font-size: 10px; font-weight: 500;
+    letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--cream); background: var(--ink);
+    padding: 8px 18px; text-decoration: none;
+    border-radius: 1px; transition: background 0.2s;
+  }
+  .nav-cta:hover { background: var(--gold); }
+
+  /* ── LAYOUT ── */
+  .article-wrap {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 0 clamp(20px, 5vw, 40px);
+  }
+
+  /* ── HEADER ── */
+  .article-header {
+    padding: 56px 0 40px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 48px;
+  }
+
+  .article-category {
+    font-family: var(--font-m); font-size: 10px;
+    letter-spacing: 0.18em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 18px;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .article-category::before {
+    content: ''; display: inline-block;
+    width: 20px; height: 1px; background: var(--gold);
+  }
+
+  .article-title {
+    font-family: var(--font-d);
+    font-size: clamp(34px, 5vw, 52px);
+    font-weight: 600; line-height: 1.08;
+    letter-spacing: -0.01em; color: var(--ink);
+    margin-bottom: 20px;
+  }
+  .article-title em { font-style: italic; font-weight: 400; color: var(--gold); }
+
+  .article-deck {
+    font-size: 18px; font-weight: 300;
+    color: var(--ink-mid); line-height: 1.65;
+    margin-bottom: 24px;
+    border-left: 3px solid var(--gold);
+    padding-left: 16px;
+  }
+
+  .article-meta {
+    display: flex; align-items: center; gap: 20px;
+    flex-wrap: wrap;
+  }
+  .meta-item {
+    font-family: var(--font-m); font-size: 10px;
+    letter-spacing: 0.08em; color: var(--ink-faint);
+    text-transform: uppercase;
+  }
+  .meta-sep { color: var(--parchment); }
+
+  /* ── TL;DR BOX ── */
+  .tldr {
+    background: var(--ink);
+    padding: 28px 32px;
+    margin-bottom: 48px;
+  }
+  .tldr-label {
+    font-family: var(--font-m); font-size: 9px;
+    letter-spacing: 0.18em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 14px;
+  }
+  .tldr ul {
+    list-style: none; display: flex; flex-direction: column; gap: 8px;
+  }
+  .tldr li {
+    font-size: 14px; font-weight: 300; color: rgba(254,254,252,0.75);
+    line-height: 1.55; padding-left: 18px; position: relative;
+  }
+  .tldr li::before {
+    content: '→'; position: absolute; left: 0;
+    color: var(--gold); font-family: var(--font-m);
+  }
+
+  /* ── BODY TEXT ── */
+  .article-body h2 {
+    font-family: var(--font-d);
+    font-size: clamp(24px, 3.5vw, 32px);
+    font-weight: 600; color: var(--ink);
+    margin: 52px 0 16px; line-height: 1.15;
+    letter-spacing: -0.01em;
+  }
+
+  .article-body h3 {
+    font-family: var(--font-d);
+    font-size: 20px; font-weight: 600;
+    color: var(--ink-mid); margin: 36px 0 12px;
+  }
+
+  .article-body p {
+    font-size: 16px; font-weight: 300;
+    color: var(--ink-mid); line-height: 1.8;
+    margin-bottom: 20px;
+  }
+
+  .article-body strong {
+    font-weight: 600; color: var(--ink);
+  }
+
+  .article-body em { font-style: italic; }
+
+  .article-body a {
+    color: var(--gold); text-decoration: underline;
+    text-decoration-color: rgba(168,119,30,0.4);
+    transition: text-decoration-color 0.2s;
+  }
+  .article-body a:hover { text-decoration-color: var(--gold); }
+
+  /* ── DATA CALLOUTS ── */
+  .data-callout {
+    background: var(--cream-d);
+    border-top: 3px solid var(--gold);
+    border: 1px solid var(--parchment);
+    border-top: 3px solid var(--gold);
+    padding: 24px 28px;
+    margin: 32px 0;
+  }
+  .data-callout-label {
+    font-family: var(--font-m); font-size: 9px;
+    letter-spacing: 0.16em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 16px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid rgba(168,119,30,0.2);
+  }
+
+  /* Comparison table */
+  .compare-table {
+    width: 100%; border-collapse: collapse;
+    margin: 32px 0; font-size: 14px;
+  }
+  .compare-table th {
+    font-family: var(--font-m); font-size: 9px;
+    letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--white); background: var(--ink);
+    padding: 12px 16px; text-align: left;
+    font-weight: 500;
+  }
+  .compare-table th:first-child { width: 38%; }
+  .compare-table td {
+    padding: 11px 16px; vertical-align: top;
+    color: var(--ink-mid); border-bottom: 1px solid var(--border);
+    line-height: 1.5;
+  }
+  .compare-table tr:last-child td { border-bottom: none; }
+  .compare-table tr:nth-child(even) td { background: var(--cream-d); }
+  .compare-table td:nth-child(2) { color: var(--red); font-weight: 400; }
+  .compare-table td:nth-child(3) { color: var(--green); font-weight: 400; }
+  .compare-table .label-col { color: var(--ink) !important; font-weight: 400; }
+
+  /* Big number highlight */
+  .big-number {
+    text-align: center; padding: 36px 24px;
+    background: var(--white);
+    border: 1px solid var(--border);
+    margin: 32px 0;
+  }
+  .big-number-val {
+    font-family: var(--font-d);
+    font-size: clamp(52px, 8vw, 80px);
+    font-weight: 600; line-height: 1;
+    color: var(--red); margin-bottom: 8px;
+  }
+  .big-number-label {
+    font-family: var(--font-m); font-size: 11px;
+    letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--ink-muted);
+  }
+  .big-number-sub {
+    font-size: 13px; color: var(--ink-faint);
+    margin-top: 8px; font-style: italic;
+  }
+
+  /* Compound table */
+  .compound-table {
+    width: 100%; border-collapse: collapse;
+    margin: 24px 0; font-size: 13px;
+  }
+  .compound-table th {
+    font-family: var(--font-m); font-size: 9px;
+    letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--ink-faint); padding: 8px 14px;
+    border-bottom: 2px solid var(--ink);
+    text-align: right;
+  }
+  .compound-table th:first-child { text-align: left; }
+  .compound-table td {
+    padding: 10px 14px; border-bottom: 1px solid var(--border);
+    text-align: right; color: var(--ink-mid);
+    font-family: var(--font-m); font-size: 12px;
+  }
+  .compound-table td:first-child {
+    text-align: left; font-family: var(--font-b);
+    font-size: 13px; color: var(--ink);
+  }
+  .compound-table .gap-col { color: var(--red); font-weight: 500; }
+  .compound-table tr:last-child td {
+    border-bottom: none; font-weight: 500;
+    color: var(--ink); background: var(--cream-d);
+  }
+  .compound-table tr:last-child .gap-col {
+    color: var(--red);
+    font-size: 15px;
+  }
+
+  /* Warning box */
+  .warning-box {
+    border: 1px solid rgba(139,58,42,0.3);
+    border-left: 4px solid var(--red);
+    background: var(--red-pale);
+    padding: 18px 22px; margin: 28px 0;
+  }
+  .warning-box p {
+    font-size: 14px; color: var(--ink-mid);
+    margin-bottom: 0; line-height: 1.65;
+  }
+  .warning-box strong { color: var(--red); }
+
+  /* Step-by-step */
+  .steps { margin: 24px 0; }
+  .step-item {
+    display: grid; grid-template-columns: 40px 1fr;
+    gap: 16px; margin-bottom: 20px; align-items: start;
+  }
+  .step-num {
+    font-family: var(--font-d); font-size: 28px; font-weight: 600;
+    color: var(--parchment); line-height: 1; text-align: center;
+    padding-top: 2px;
+  }
+  .step-content h4 {
+    font-family: var(--font-b); font-size: 15px; font-weight: 600;
+    color: var(--ink); margin-bottom: 4px;
+  }
+  .step-content p {
+    font-size: 14px; color: var(--ink-muted);
+    margin-bottom: 0; line-height: 1.65;
+  }
+
+  /* Pull quote */
+  .pull-quote {
+    font-family: var(--font-d);
+    font-size: clamp(20px, 3vw, 26px);
+    font-weight: 500; font-style: italic;
+    color: var(--ink); line-height: 1.45;
+    border-left: 4px solid var(--gold);
+    padding: 4px 0 4px 24px;
+    margin: 36px 0;
+  }
+
+  /* FAQ section */
+  .faq { margin: 48px 0; }
+  .faq-item {
+    border-top: 1px solid var(--border);
+    padding: 22px 0;
+  }
+  .faq-item:last-child { border-bottom: 1px solid var(--border); }
+  .faq-q {
+    font-family: var(--font-b); font-size: 16px; font-weight: 600;
+    color: var(--ink); margin-bottom: 10px; cursor: pointer;
+    display: flex; justify-content: space-between; align-items: start;
+    gap: 12px;
+  }
+  .faq-q::after {
+    content: '+'; font-family: var(--font-m); font-size: 18px;
+    color: var(--gold); flex-shrink: 0; transition: transform 0.2s;
+  }
+  .faq-q.open::after { transform: rotate(45deg); }
+  .faq-a {
+    font-size: 15px; color: var(--ink-muted); line-height: 1.7;
+    display: none; padding-top: 4px;
+  }
+  .faq-a.open { display: block; }
+
+  /* Inline CTA */
+  .inline-cta {
+    background: var(--ink);
+    padding: 32px 36px;
+    margin: 48px 0;
+    display: flex; align-items: center;
+    justify-content: space-between; gap: 24px;
+    flex-wrap: wrap;
+  }
+  .inline-cta-copy {}
+  .inline-cta-eyebrow {
+    font-family: var(--font-m); font-size: 9px;
+    letter-spacing: 0.16em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 8px; display: block;
+  }
+  .inline-cta-hed {
+    font-family: var(--font-d); font-size: 22px; font-weight: 600;
+    color: var(--white); line-height: 1.25;
+  }
+  .inline-cta-sub {
+    font-size: 13px; font-weight: 300;
+    color: rgba(254,254,252,0.45); margin-top: 6px; line-height: 1.5;
+  }
+  .inline-cta-btn {
+    display: inline-block; white-space: nowrap;
+    background: var(--gold); color: var(--ink);
+    font-family: var(--font-m); font-size: 11px;
+    font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase;
+    padding: 14px 24px; text-decoration: none;
+    border-radius: 1px; transition: background 0.2s;
+    flex-shrink: 0;
+  }
+  .inline-cta-btn:hover { background: var(--gold-l); }
+
+  /* Article footer / sources */
+  .article-sources {
+    margin-top: 56px; padding-top: 24px;
+    border-top: 1px solid var(--border);
+  }
+  .sources-label {
+    font-family: var(--font-m); font-size: 9px;
+    letter-spacing: 0.14em; text-transform: uppercase;
+    color: var(--ink-faint); margin-bottom: 12px;
+  }
+  .sources-list {
+    font-size: 12px; color: var(--ink-faint); line-height: 1.7;
+  }
+
+  /* Site footer */
+  footer {
+    background: var(--ink); margin-top: 80px;
+    padding: 36px clamp(20px, 5vw, 80px);
+    display: flex; align-items: center;
+    justify-content: space-between; flex-wrap: wrap; gap: 16px;
+  }
+  .footer-logo {
+    font-family: var(--font-d); font-size: 18px; font-weight: 600;
+    color: var(--white);
+  }
+  .footer-logo span { color: var(--gold); }
+  .footer-disc {
+    font-family: var(--font-m); font-size: 9px;
+    letter-spacing: 0.06em; color: rgba(254,254,252,0.25);
+    max-width: 500px; line-height: 1.5; text-transform: uppercase;
+  }
+
+  /* Responsive */
+  @media (max-width: 600px) {
+    .compare-table { font-size: 12px; }
+    .compare-table th, .compare-table td { padding: 8px 10px; }
+    .inline-cta { flex-direction: column; }
+  }
+</style>
+<style>
+  /* ── CALCULATOR (this page) ── */
+  .calc {
+    background: var(--white); border: 1px solid var(--parchment);
+    border-top: 3px solid var(--gold); padding: 24px 28px; margin: 32px 0;
+  }
+  .calc-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 18px; }
+  .calc label {
+    display: block; font-family: var(--font-m); font-size: 10px; letter-spacing: 0.12em;
+    text-transform: uppercase; color: var(--ink-muted); margin-bottom: 6px;
+  }
+  .calc input {
+    width: 100%; font-family: var(--font-m); font-size: 18px; color: var(--ink);
+    background: var(--cream); border: 1px solid var(--parchment); padding: 10px 12px; border-radius: 1px;
+  }
+  .calc input:focus-visible { outline: 2px solid var(--gold); outline-offset: 1px; }
+  .calc-out { font-size: 15px; color: var(--ink-mid); line-height: 1.7; }
+  .calc-out strong { font-family: var(--font-d); font-size: 26px; font-weight: 600; color: var(--ink); }
+  .calc-out .neg { color: var(--red); }
+  .calc-out .pos { color: var(--green); }
+  .calc-note { font-size: 12px; color: var(--ink-faint); margin-top: 10px; font-style: italic; }
+  @media (max-width: 600px) {
+    .calc-row { grid-template-columns: 1fr; }
+    .compound-table th, .compound-table td { padding: 8px 6px; }   /* four columns fit a 360 px phone */
+  }
+</style>
+</head>
+<body>
+
+<div class="progress" id="progress"></div>
+
+<!-- NAV -->
+<nav>
+  <a href="https://netara.in" class="nav-logo">Net<span>ara</span></a>
+  <a href="https://netara.in/#audit" class="nav-cta">Run Free Audit →</a>
+</nav>
+
+<!-- ARTICLE -->
+<div class="article-wrap">
+
+  <!-- HEADER -->
+  <header class="article-header">
+    <div class="article-category">Portfolio Efficiency · Returns</div>
+    <h1 class="article-title">
+      Average Return vs Actual Return:<br>
+      Why <em>+50% Then −50%</em><br>Leaves You Down 25%
+    </h1>
+    <p class="article-deck">
+      Two portfolios can both "average 12% a year" and end ₹15 lakh apart on the same ₹10 lakh. Nothing was hidden and nobody charged a fee. The gap is arithmetic, and it has a name: <em>volatility drag.</em>
+    </p>
+    <div class="article-meta">
+      <span class="meta-item">Netara Research</span>
+      <span class="meta-sep">·</span>
+      <span class="meta-item">December 2026</span>
+      <span class="meta-sep">·</span>
+      <span class="meta-item">6 min read</span>
+      <span class="meta-sep">·</span>
+      <span class="meta-item">All figures illustrative</span>
+    </div>
+  </header>
+
+  <!-- TL;DR -->
+  <div class="tldr">
+    <div class="tldr-label">Key takeaways</div>
+    <ul>
+      <li>An average of yearly returns is not what your money earned. The compound rate (CAGR) is.</li>
+      <li>₹100 that rises 50% and then falls 50% ends at ₹75, in either order. The average return is 0%; the money is down 25%.</li>
+      <li>A fall needs a bigger gain to undo it: −20% needs +25%, and −50% needs +100%.</li>
+      <li>Two portfolios averaging 12% a year turned ₹10 lakh into <strong style="color:#C99535;">₹31.1 lakh and ₹15.7 lakh</strong> in our illustration. The only difference was how much they swung.</li>
+      <li>Rule of thumb: growth ≈ average return − volatility² ÷ 2.</li>
+    </ul>
+  </div>
+
+  <!-- BODY -->
+  <article class="article-body">
+
+    <h2>The ₹100 puzzle</h2>
+
+    <p>Put ₹100 somewhere that rises 50% in year one and falls 50% in year two. Most people answer "back to ₹100": up fifty, down fifty, net zero.</p>
+
+    <p>It isn't. After the rise you have ₹150. The 50% fall is taken from that bigger number, so it removes ₹75, not ₹50. You are left with <strong>₹75</strong>.</p>
+
+    <p>The order doesn't rescue you. Fall first and ₹100 becomes ₹50; a 50% rise on ₹50 adds only ₹25, and you are at ₹75 again. Multiplication doesn't care about order: 100 × 1.5 × 0.5 and 100 × 0.5 × 1.5 are both 75.</p>
+
+    <div class="big-number">
+      <div class="big-number-val">−25%</div>
+      <div class="big-number-label">What +50% then −50% does to your money</div>
+      <div class="big-number-sub">The "average return" of those two years is 0%. The compound rate is −13.4% a year.</div>
+    </div>
+
+    <div class="pull-quote">
+      Percentages don't add. They multiply. An average of percentages quietly assumes they add.
+    </div>
+
+    <h2>Every fall needs a bigger climb</h2>
+
+    <p>The same arithmetic sets the gain you need to get back to where you started. After a fall of <em>d</em>, the recovery needed is <strong>1 ÷ (1 − d) − 1</strong>. Small falls are nearly symmetric. Big ones are not.</p>
+
+    <div class="data-callout">
+      <div class="data-callout-label">Gain needed to recover from a fall (our arithmetic)</div>
+      <table class="compound-table">
+        <thead>
+          <tr><th>Fall</th><th>₹100 becomes</th><th>Gain needed to get back to ₹100</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>−10%</td><td>₹90</td><td class="gap-col">+11.1%</td></tr>
+          <tr><td>−20%</td><td>₹80</td><td class="gap-col">+25.0%</td></tr>
+          <tr><td>−30%</td><td>₹70</td><td class="gap-col">+42.9%</td></tr>
+          <tr><td>−40%</td><td>₹60</td><td class="gap-col">+66.7%</td></tr>
+          <tr><td>−50%</td><td>₹50</td><td class="gap-col">+100.0%</td></tr>
+          <tr><td>−60%</td><td>₹40</td><td class="gap-col">+150.0%</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>Try it</h3>
+
+    <div class="calc" id="calc">
+      <div class="calc-row">
+        <div><label for="up">Year 1: rise (%)</label><input id="up" type="number" inputmode="decimal" min="0" max="1000" step="1" value="50"></div>
+        <div><label for="down">Year 2: fall (%)</label><input id="down" type="number" inputmode="decimal" min="0" max="99" step="1" value="50"></div>
+      </div>
+      <div class="calc-out" id="calc-out" aria-live="polite"></div>
+      <div class="calc-note">Illustrative arithmetic on ₹100. Not a forecast of any investment.</div>
+    </div>
+
+    <h2>Same 12% average, ₹15 lakh apart</h2>
+
+    <p>Now stretch it over ten years. Take four imaginary portfolios that all <em>average</em> exactly 12% a year. The first earns a steady 12% every year. The others alternate a good year and a bad year, each pair still averaging 12%, with bigger swings each time. Each starts with ₹10,00,000.</p>
+
+    <div class="data-callout">
+      <div class="data-callout-label">₹10 lakh for 10 years, every portfolio averaging 12% a year (illustrative, our arithmetic)</div>
+      <table class="compound-table">
+        <thead>
+          <tr><th>Yearly returns</th><th>Volatility</th><th>Actual rate (CAGR)</th><th>After 10 years</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>12% every year</td><td>0%</td><td>12.0%</td><td>₹31,05,848</td></tr>
+          <tr><td>+32%, −8%, repeated</td><td>20%</td><td>10.2%</td><td>₹26,41,246</td></tr>
+          <tr><td>+42%, −18%, repeated</td><td>30%</td><td>7.9%</td><td>₹21,40,479</td></tr>
+          <tr><td>+52%, −28%, repeated</td><td>40%</td><td class="gap-col">4.6%</td><td class="gap-col">₹15,69,930</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p>Every row has the same "average annual return" of 12%. The smoothest one ends with almost twice the money of the roughest. Volatility here is the standard deviation of the yearly returns; for an alternating pattern it is simply half the distance between the good and the bad year.</p>
+
+    <div class="warning-box">
+      <p><strong>Not real funds.</strong> These are made-up return patterns chosen to isolate one effect. Real portfolios don't alternate neatly, and none of this says which investment will be smoother or will do better.</p>
+    </div>
+
+    <h2>The rule of thumb: average − volatility² ÷ 2</h2>
+
+    <p>There is a standard shortcut for how much the swings cost. With volatility <em>σ</em> (the standard deviation of yearly returns), the rate you actually compound at is roughly:</p>
+
+    <div class="pull-quote">
+      growth ≈ average return − σ² ÷ 2
+    </div>
+
+    <p>For a 12% average with 20% volatility: 0.20² ÷ 2 = 0.02, so about 12% − 2% = <strong>10%</strong>. The exact figure in the table is 10.2%. With 30% volatility the shortcut gives 7.5% against an exact 7.9%; with 40%, 4.0% against 4.6%. The approximation gets rougher as swings grow, but the direction is always the same: more swing, less growth, for the same average.</p>
+
+    <p>Notice the square. Doubling volatility doesn't double the drag; it quadruples it. That is why a portfolio's bad years matter more than its good years make up for.</p>
+
+    <h2>Reading the return numbers you are shown</h2>
+
+    <p>None of this means anyone is hiding anything. It means two honest numbers answer different questions, and it helps to know which one you are looking at.</p>
+
+    <table class="compare-table">
+      <thead>
+        <tr><th>Number</th><th>What it answers</th><th>Includes the drag?</th></tr>
+      </thead>
+      <tbody>
+        <tr><td class="label-col">Average (arithmetic) annual return</td><td>What was a typical single year?</td><td>No</td></tr>
+        <tr><td class="label-col">CAGR / annualised return</td><td>What steady rate turns the start value into the end value?</td><td>Yes</td></tr>
+        <tr><td class="label-col">XIRR</td><td>The same question as CAGR, when money went in and out on different dates (a SIP, for example)</td><td>Yes</td></tr>
+      </tbody>
+    </table>
+
+    <p>If a figure is labelled CAGR, annualised or XIRR, the drag is already inside it. If it is an average of yearly returns, it will be higher than what was actually compounded whenever those years differed. Netara's portfolio audit works from your actual cash flows for this reason: it measures what your money earned, not what an average says it should have.</p>
+
+    <h2>Frequently asked questions</h2>
+
+    <div class="faq">
+      <div class="faq-item">
+        <div class="faq-q">What is the difference between average return and CAGR?</div>
+        <div class="faq-a">The average (arithmetic mean) return adds up each year's percentage and divides by the number of years. CAGR, the compound annual growth rate, is the single steady rate that turns your starting amount into your ending amount. CAGR is what you actually earned. Whenever returns vary from year to year, CAGR is lower than the average, and the gap grows with volatility.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">Why does +50% followed by −50% leave you with less money?</div>
+        <div class="faq-a">The 50% fall is taken from a bigger number. ₹100 rises 50% to ₹150; a 50% fall then removes ₹75, half of ₹150, leaving ₹75. The order does not matter: ₹100 × 0.5 × 1.5 is also ₹75. The average of +50% and −50% is 0%, but the money is down 25%.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">How much does a portfolio need to gain to recover from a loss?</div>
+        <div class="faq-a">More than it lost. After a fall of d, the gain needed to get back is 1 ÷ (1 − d) − 1. A 20% fall needs 25%, a 30% fall needs 42.9%, and a 50% fall needs 100%.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">Is there a quick way to estimate volatility drag?</div>
+        <div class="faq-a">A standard approximation is: growth rate ≈ average return − (volatility² ÷ 2), with volatility measured as the standard deviation of yearly returns. A 12% average with 20% volatility gives about 12% − 2% = 10%; the exact figure in our example is 10.2%.</div>
+      </div>
+    </div>
+
+    <h2>The bottom line</h2>
+
+    <p>An average of percentages adds things that actually multiply. Up 50% and down 50% averages to zero and loses a quarter of the money. Over years, the same effect separates portfolios with identical averages by lakhs.</p>
+
+    <p><strong>When you compare returns, compare compound rates (CAGR or XIRR) with compound rates, and treat a plain average as an upper bound on what was earned.</strong></p>
+
+    <!-- Footer CTA -->
+    <div class="inline-cta" style="margin-top:48px;">
+      <div class="inline-cta-copy">
+        <span class="inline-cta-eyebrow">Netara Portfolio Audit</span>
+        <div class="inline-cta-hed">See what your portfolio actually earned, from your own cash flows.</div>
+        <div class="inline-cta-sub">We audit your Total Net Yield and the rupee cost of every structural inefficiency. Free for early access.</div>
+      </div>
+      <a href="https://netara.in/#audit" class="inline-cta-btn">Run Free Audit →</a>
+    </div>
+
+    <!-- Sources -->
+    <div class="article-sources">
+      <div class="sources-label">Sources & Method</div>
+      <div class="sources-list">
+        All figures are our arithmetic on illustrative return patterns, not data for any real fund or index. CAGR = (end ÷ start)<sup>1/years</sup> − 1. Recovery after a fall d = 1 ÷ (1 − d) − 1. The approximation growth ≈ μ − σ²/2 is the standard volatility-drag result (Jensen's inequality applied to compounding); computed with the open-source quant-trading-math library (MIT), level 4.5.
+      </div>
+    </div>
+
+  </article>
+
+</div><!-- /article-wrap -->
+
+<footer>
+  <div class="footer-logo">Net<span>ara</span></div>
+  <div class="footer-disc">
+    This article is for informational and educational purposes only and does not constitute investment advice. Netara is not a SEBI-registered investment advisor. All figures are illustrative arithmetic, not past or expected returns of any investment.
+  </div>
+</footer>
+
+<script>
+  // Reading progress
+  const bar = document.getElementById('progress');
+  window.addEventListener('scroll', () => {
+    const d = document.documentElement;
+    const pct = d.scrollTop / (d.scrollHeight - d.clientHeight);
+    bar.style.transform = `scaleX(${pct})`;
+  });
+
+  // FAQ accordion
+  document.querySelectorAll('.faq-q').forEach(q => {
+    q.addEventListener('click', () => {
+      const a = q.nextElementSibling;
+      const isOpen = q.classList.contains('open');
+      document.querySelectorAll('.faq-q').forEach(oq => {
+        oq.classList.remove('open');
+        oq.nextElementSibling.classList.remove('open');
+      });
+      if (!isOpen) {
+        q.classList.add('open');
+        a.classList.add('open');
+      }
+    });
+  });
+
+  // Rise-then-fall calculator: pure arithmetic on ₹100
+  const up = document.getElementById('up'), down = document.getElementById('down'), out = document.getElementById('calc-out');
+  const rs = (x) => '₹' + x.toLocaleString('en-IN', { maximumFractionDigits: 2 });
+  const pc = (x) => (x > 0 ? '+' : x < 0 ? '−' : '') + Math.abs(x).toLocaleString('en-IN', { maximumFractionDigits: 1 }) + '%';
+  function calc() {
+    const u = parseFloat(up.value), d = parseFloat(down.value);
+    if (!(u >= 0) || !(d >= 0) || d >= 100) { out.textContent = 'Enter a rise of 0% or more and a fall between 0% and 99%.'; return; }
+    const mid = 100 * (1 + u / 100), end = mid * (1 - d / 100), avg = (u - d) / 2, need = (100 / end - 1) * 100;
+    const cls = end < 100 ? 'neg' : 'pos';
+    out.innerHTML =
+      `₹100 → ${rs(mid)} → <strong class="${cls}">${rs(end)}</strong><br>` +
+      `Average of the two years: <b>${pc(avg)}</b> · what the money did: <b class="${cls}">${pc(end - 100)}</b>` +
+      (end < 100 ? `<br>To get back to ₹100 from here you would need <b>${pc(need)}</b>.` : '');
+  }
+  up.addEventListener('input', calc); down.addEventListener('input', calc); calc();
+</script>
+
+</body>
+</html>

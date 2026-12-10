@@ -1,1 +1,1 @@
-{"cleanUrls":true,"trailingSlash":false,"rewrites":[{"source":"/audit","destination":"/audit/index.html"},{"source":"/learn/regular-vs-direct-mutual-fund","destination":"/learn/regular-vs-direct-mutual-fund/index.html"}]}
+{"cleanUrls":true,"trailingSlash":false,"rewrites":[{"source":"/audit","destination":"/audit/index.html"},{"source":"/learn/regular-vs-direct-mutual-fund","destination":"/learn/regular-vs-direct-mutual-fund/index.html"},{"source":"/learn/average-return-vs-actual-return","destination":"/learn/average-return-vs-actual-return/index.html"}]}
